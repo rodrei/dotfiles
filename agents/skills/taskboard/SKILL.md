@@ -28,7 +28,9 @@ card:
    `taskboard start --title T --description D [--jira URL] [--pr URL]`.
 
 `start` moves the card to In progress and makes it this session's card; the
-previous card stays where it was. When unsure whether the task changed, keep
+previous card stays where it was. It prints the card's description and the
+URLs and paths of its Jira issue, PRs, artifacts and files: read the ones the
+task needs before you start. When unsure whether the task changed, keep
 the current card.
 
 Then keep the card current with `taskboard set --title|--description|--jira`
