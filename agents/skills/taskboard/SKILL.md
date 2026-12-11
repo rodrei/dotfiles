@@ -56,6 +56,14 @@ own title. `--artifact` adds to the card's artifacts and can repeat; passing a
 URL the card already has gives it the new title. `taskboard set
 --drop-artifact URL` detaches one.
 
+## Files
+
+Attach every local file the task keeps, such as a plan or spec in the repo,
+with `taskboard set --file PATH`, as soon as it exists. A relative path is
+taken from the current folder. `--file` adds to the card's files and can
+repeat; `taskboard set --drop-file PATH` detaches one. The user opens a card's
+links and files from `/card` in their session.
+
 ## Card fields
 
 - `--title`: what the task is, such as `Serve GitHub execution manifests`,
@@ -88,7 +96,7 @@ through, so the user still sees what they let go.
 ## Queue a task for later
 
 ```
-taskboard add --title T --dir DIR --description D [--jira URL] [--pr URL] [--artifact TITLE=URL]
+taskboard add --title T --dir DIR --description D [--jira URL] [--pr URL] [--artifact TITLE=URL] [--file PATH]
 ```
 
 The card lands in To do. The user picks it up later with ▶ Start, which opens a
@@ -107,10 +115,12 @@ So:
 
 ```
 taskboard list
-taskboard set ID [--title T] [--description D] [--jira URL] [--pr URL] [--drop-pr URL] [--artifact TITLE=URL] [--drop-artifact URL] [--status todo|in_progress|waiting_review|done|wont_do]
+taskboard show [ID]
+taskboard set ID [--title T] [--description D] [--jira URL] [--pr URL] [--drop-pr URL] [--artifact TITLE=URL] [--drop-artifact URL] [--file PATH] [--drop-file PATH] [--status todo|in_progress|waiting_review|done|wont_do]
 taskboard rm ID
 ```
 
-`rm` deletes a card for good: a duplicate or a mistake. A finished task goes to
+`show` prints a card as JSON, this session's without an ID: its description,
+PRs, artifacts and files. `rm` deletes a card for good: a duplicate or a mistake. A finished task goes to
 Done and a dropped one to won't do instead, so the user sees what they got
 through.
