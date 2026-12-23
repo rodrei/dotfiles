@@ -24,9 +24,10 @@ A review task is one whose PRs include someone else's. Its PRs are the card's, o
 For each PR the user approved (the `gh pr view` check in step 1), tick the message that asked for the review in #team-platform (`C09CYK97SM6`), with the Slack connector:
 
 1. Search for the PR's URL without `https://`, such as `github.com/Attuned-Corp/attuned/pull/10125`, with the filter `in:<#C09CYK97SM6>`. The message is the latest match someone else wrote.
-2. If the user approved every PR that message links, react to it with `white_check_mark` and `claude`.
+2. Read the message's reactions with `slack_get_reactions`. If the user already reacted to it, with any emoji, leave it as it is.
+3. Otherwise, if the user approved every PR that message links, react to it with `white_check_mark` and `claude`.
 
-The step is done when every approved PR's message has both reactions, or the PR is in the report as having no message. The close goes ahead whatever this step finds.
+The step is done when every approved PR's message has the user's own reaction or both of these, or the PR is in the report as having no message. The close goes ahead whatever this step finds.
 
 ## 3. Worktrees
 
