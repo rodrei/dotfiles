@@ -67,3 +67,10 @@ and remove the worktree and its local branch when the review is done.
 - When the user says 'do it', implement directly. Do not write a plan first.
 - Prefer plain step-by-step manual instructions over generated wizard scripts for verification tasks.
 - Preserve existing error messages and behavior when refactoring unless told otherwise.
+
+## Knowledge base
+
+My Span knowledge base is a Claude Doc: https://claude.ai/artifact/B1SypQnD7KEvs7FypRiKVT.
+It has one tab per topic, and the Overview tab lists them; the first topic is login and
+WorkOS. Read the relevant tab before you investigate a topic it covers. When I ask to add
+a topic, add a tab and a row in Overview's Sections table.
