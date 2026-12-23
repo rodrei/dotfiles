@@ -26,3 +26,21 @@ navigate_workspace_up = "k"
 navigate_workspace_down = "j"
 navigate_pane_up = "up"
 navigate_pane_down = "down"
+
+[ui.sidebar.spaces]
+# The second line is the workspace's taskboard card in place of Herdr's branch
+# and ahead/behind counts; the taskboard server reports $card and $task.
+rows = [
+  ["state_icon", "workspace"],
+  [
+    { token = "$card", dim = true },
+    { token = "$task", rules = [
+      { equals = "✓ task done", fg = "#9ece6a", bold = true },
+      { equals = "approved", fg = "#9ece6a" },
+      { equals = "CI failing", fg = "#f7768e", bold = true },
+      { equals = "changes requested", fg = "#f7768e", bold = true },
+      { equals = "waiting review", fg = "#e0af68" },
+      { equals = "task dropped", dim = true },
+    ] },
+  ],
+]
