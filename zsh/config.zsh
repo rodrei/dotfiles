@@ -11,6 +11,7 @@ export CLICOLOR=true
 fpath=($ZSH/functions $fpath)
 
 autoload -U $ZSH/functions/*(:t)
+autoload -U +X git   # load now, so shell snapshots capture the body and not a stub
 
 HISTFILE=~/.zsh_history
 HISTSIZE=10000
